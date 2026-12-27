@@ -1,0 +1,573 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bài 7 — Kiểm nghiệm thuốc nhỏ mắt Polydeson 5 ml</title>
+<style>
+:root{--blue:#265c8a;--ink:#18304a;--soft:#5d6e80;--bg:#eef4f9;--card:#fff;--green:#1e7846;--red:#c6283e;--amber:#b46e0a;--line:#cfdde9}
+*{box-sizing:border-box}
+body{margin:0;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Noto Sans",Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.55}
+header{background:linear-gradient(135deg,#1d4a6e,#2e6ea3);color:#fff;padding:26px 18px 20px;text-align:center}
+header h1{margin:0 0 6px;font-size:clamp(22px,4vw,34px)}
+header p{margin:0;opacity:.92}
+.badge{display:none;background:#ffd75e;color:#5a4300;font-weight:700;border-radius:999px;padding:3px 14px;margin-top:10px}
+body.gv .badge{display:inline-block}
+nav{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;padding:14px 10px 4px;max-width:980px;margin:auto}
+nav button{border:2px solid var(--blue);background:#fff;color:var(--blue);border-radius:999px;padding:8px 16px;font-size:15px;font-weight:600;cursor:pointer}
+nav button.active{background:var(--blue);color:#fff}
+nav button.done{border-color:var(--green);color:var(--green)}
+nav button.done.active{background:var(--green);color:#fff}
+nav button:disabled{opacity:.38;cursor:not-allowed}
+main{max-width:980px;margin:auto;padding:14px 14px 60px}
+section.ind{display:none;background:var(--card);border-radius:16px;padding:20px;box-shadow:0 2px 14px rgba(24,48,74,.10);margin-top:12px}
+section.ind.show{display:block}
+h2{margin:0 0 4px;font-size:clamp(20px,3.4vw,27px);color:var(--blue)}
+.req{background:#e8f1f8;border-left:5px solid var(--blue);border-radius:8px;padding:10px 14px;margin:12px 0}
+video{width:100%;border-radius:12px;background:#0d2238;display:block}
+.debai{font-weight:700;margin:18px 0 6px}
+.reveal-frames{background:#fff;border:2px solid var(--blue);color:var(--blue);border-radius:10px;padding:12px 22px;font-size:16px;font-weight:700;cursor:pointer;margin:8px 0}
+.frame-picker{border:1.5px solid var(--line);border-radius:12px;padding:14px;margin:10px 0;background:#fbfdff}
+.frame-buttons{display:flex;flex-wrap:wrap;gap:9px;margin:10px 0}
+.frame-choice{border:2px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer}
+.frame-choice[aria-pressed="true"]{background:var(--red);border-color:var(--red);color:#fff}
+.error-detail{border:1.5px solid #f3c3cb;background:#fff7f8;border-radius:12px;padding:14px;margin:12px 0}
+.error-detail h3{margin:0 0 10px;color:var(--red)}
+.error-detail label{display:block;font-weight:700;margin:10px 0 5px}
+.error-detail textarea{min-height:64px}
+fieldset{border:1.5px solid var(--line);border-radius:12px;margin:14px 0;padding:12px 16px}
+legend{font-weight:700;padding:0 6px}
+label.opt{display:block;padding:5px 0;cursor:pointer}
+textarea{width:100%;min-height:74px;border:1.5px solid var(--line);border-radius:10px;padding:10px;font:inherit;resize:vertical}
+.submit{background:var(--blue);color:#fff;border:0;border-radius:10px;padding:13px 30px;font-size:16.5px;font-weight:700;cursor:pointer;margin-top:8px}
+.skip{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;margin-top:10px}
+.feedback{border-radius:12px;padding:14px 16px;margin-top:16px;display:none}
+.feedback.hint{display:block;background:#fff6e0;border:1.5px solid #ecc26a}
+.feedback.ok{display:block;background:#e5f4ec;border:1.5px solid #8fceac}
+.feedback.answer{display:block;background:#e8f1f8;border:1.5px solid var(--blue)}
+.feedback h3{margin:0 0 8px}
+.feedback ul{margin:6px 0;padding-left:20px}
+table{width:100%;border-collapse:collapse;margin:12px 0;font-size:15px}
+th,td{border:1px solid var(--line);padding:8px 10px;text-align:left}
+th{background:#e8f1f8}
+.gv-answer{display:none;background:#fffbe8;border:1.5px dashed var(--amber);border-radius:12px;padding:14px 16px;margin-top:16px}
+body.gv .gv-answer{display:block}
+footer{text-align:center;color:var(--soft);font-size:14px;padding:0 16px 34px}
+.post-card{border:1.5px solid var(--line);border-radius:14px;padding:16px;margin:16px 0;background:#fbfdff}
+.post-card h3{margin:0 0 8px;color:var(--blue)}
+.post-card input[type=text],.post-card input[type=number],.post-card select{font:inherit;border:1.5px solid var(--line);border-radius:9px;padding:9px 11px;background:#fff;color:var(--ink);max-width:100%}
+.post-card input[type=text],.post-card input[type=number]{width:min(260px,100%)}
+.inline-input{display:inline-block;width:150px!important;margin:4px}
+.match-row{display:grid;grid-template-columns:1fr minmax(180px,1fr);gap:10px;align-items:center;margin:10px 0}
+.order-list{display:grid;gap:9px;margin:12px 0}
+.order-step{display:flex;gap:10px;align-items:center;text-align:left;width:100%;border:1.5px solid var(--line);background:#fff;border-radius:11px;padding:11px 13px;font:inherit;cursor:pointer;color:var(--ink)}
+.order-step .num{display:inline-flex;align-items:center;justify-content:center;flex:0 0 30px;height:30px;border-radius:50%;border:1.5px solid var(--blue);color:var(--blue);font-weight:800}
+.order-step.selected{border-color:var(--blue);background:#e8f1f8}
+.order-step.selected .num{background:var(--blue);color:#fff}
+.reset-order{background:none;border:0;color:var(--blue);text-decoration:underline;cursor:pointer;font:inherit;padding:6px 0}
+.lan3-banner{background:#fff6e0;border:2px solid var(--amber);border-radius:12px;padding:14px 16px;margin:14px 0}
+.lan3-banner .timer{font-size:22px;font-weight:800;color:var(--red)}
+body.lan3-done .post-card .gv-answer{display:block}
+.completion-box{background:#e5f4ec;border:1.5px solid #8fceac;border-radius:12px;padding:16px;margin-top:18px}
+@media(max-width:560px){.match-row{grid-template-columns:1fr}} 
+@media(max-width:560px){section.ind{padding:14px}.frame-choice{flex:1 1 42%}}
+</style>
+</head>
+<body>
+<header>
+  <h1>Bài 7 — Kiểm nghiệm thuốc nhỏ mắt Polydeson 5 ml</h1>
+  <p>Mỗi 100 ml chứa neomycin sulfat 350 mg và dexamethason natri phosphat 110 mg · Tiêu chuẩn TCCS theo giáo trình (bài tương ứng trong giáo trình thực tập: Bài 6) · Clip không có tiếng, hãy đọc phụ đề · Số liệu trong clip là ví dụ minh họa</p>
+  <p style="font-weight:700;margin-top:8px">Hoàn thành hoạt động này trước buổi thực nghiệm trên lớp. Bạn phải trả lời đầy đủ câu hỏi của cả 6 chỉ tiêu, câu tổng hợp và hoạt động Post-test.</p>
+  <p>Hãy xem clip, chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn. Đáp án sẽ được thảo luận trên lớp.</p>
+  <span class="badge">Chế độ giáo viên — đáp án mẫu đang hiện</span>
+</header>
+<nav id="nav"></nav>
+<main id="main"></main>
+<footer>Cả 6 chỉ tiêu, câu tổng hợp và Post-test đều mở ngay từ đầu; hãy dùng mục lục để chuyển tới từng phần và trả lời đầy đủ. Mỗi chỉ tiêu làm tối đa 2 lần; Post-test làm 2 lần luyện tập và lần thứ ba tính điểm do giảng viên mở bằng link riêng sau buổi thực hành, có giới hạn thời gian; trang cho biết bạn làm đúng hay chưa đúng, đã đúng bao nhiêu hoạt động và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</footer>
+<script>
+const DATA=[
+{id:1,title:"Chỉ tiêu 1 — Tính chất",video:"clip-chi-tieu-1.mp4",
+ req:"Yêu cầu: dung dịch không màu hoặc có màu vàng nhạt, không mùi, vị mặn, hơi đắng; nhận xét bằng cảm quan. Sinh viên chỉ quan sát màu và mùi, không nếm thử thuốc nhỏ mắt.",
+ frames:[["1.1","Thẻ chỉ tiêu, chai Polydeson 5 ml"],["1.2","Quan sát màu, ngửi nhẹ dưới ánh sáng ban ngày"],["1.3","Soi chai dưới đèn vàng góc phòng tối"],["1.4","Ghi nhận xét quan sát vào sổ tay"],["1.5","Nhỏ giọt chế phẩm lên đầu lưỡi"],["1.6","Đối chiếu với yêu cầu chất lượng"]],
+ correct:"1.2",wrong:["1.3","1.5"],
+ missingOpts:["Chưa quan sát màu dung dịch","Chưa nhận xét mùi dung dịch","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý nguồn sáng dùng để nhận xét màu ở từng khung, và cách nhận xét vị của thuốc nhỏ mắt: sinh viên được quan sát những gì, có được nếm thử không?",
+ errKeys:[[["den vang","anh sang vang","goc toi","den ban"],["anh sang ban ngay","cua so"]],
+          [["nem","len luoi","dau luoi","nho giot len"],["khong nem","chi quan sat","quan sat mau","mau va mui"]]],
+ verdictKeys:[["dat"],["khong mau"],["khong mui"]],
+ model:"<ul><li><b>Thao tác đúng — khung 1.2:</b> quan sát màu dưới ánh sáng ban ngày và ngửi nhẹ nhận xét mùi; dung dịch không màu, không mùi.</li><li><b>Thao tác sai 1 — khung 1.3:</b> soi dưới đèn vàng trong góc tối làm sai lệch nhận xét màu của dung dịch không màu/vàng nhạt; sửa lại là đưa chai ra ánh sáng ban ngày rồi mới nhận xét.</li><li><b>Thao tác sai 2 — khung 1.5:</b> nhỏ giọt chế phẩm lên đầu lưỡi nếm thử để nhận xét vị; sửa lại là không nếm thử thuốc nhỏ mắt, sinh viên chỉ quan sát màu và mùi, không ghi nhận xét vị.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đạt, vì dung dịch không màu, không mùi nằm trong yêu cầu không màu hoặc vàng nhạt, không mùi.</li></ul>"},
+{id:2,title:"Chỉ tiêu 2 — Độ trong",video:"clip-chi-tieu-2.mp4",
+ req:"Yêu cầu: chế phẩm trong suốt, không có tiểu phân không tan khi nhìn bằng mắt thường (Phụ lục 11.8, mục B). Thực hiện với 20 đơn vị trong ống nghiệm có nắp đậy kín, lắc nhẹ hay lộn chậm tránh bọt khí, quan sát khoảng 5 giây trước bảng trắng rồi lặp lại trước bảng đen. Nếu không quá 1 đơn vị có tiểu phân thì kiểm tra lại với 20 đơn vị khác; đạt khi không quá 1/40 đơn vị có tiểu phân.",
+ frames:[["2.1","Bộ soi: bảng trắng, bảng đen"],["2.2","20 đơn vị trong ống nghiệm nắp kín"],["2.3","Lắc mạnh ống nghiệm, bọt khí nổi đầy"],["2.4","Đặt ống vào vị trí soi"],["2.5","Soi khoảng 5 giây trước bảng trắng"],["2.6","Soi tiếp khoảng 5 giây trước bảng đen"],["2.7","Ghi sổ: 1/20 có tiểu phân, kết luận đạt"],["2.8","Chuẩn bị 20 đơn vị khác"],["2.9","Kiểm tra tiếp 0/20, tổng 1/40"]],
+ correct:"2.2",wrong:["2.3","2.7"],
+ missingOpts:["Chưa soi trước bảng đen","Chưa đậy kín nắp ống nghiệm","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý bọt khí trong ống nghiệm ở một khung, và quy tắc thử lại: khi lần đầu có 1 đơn vị có tiểu phân thì đã kết luận được chưa?",
+ errKeys:[[["lac manh","bot khi"],["lac nhe","lon cham","tranh bot","khong tao bot"]],
+          [["ket luan dat ngay","dat ngay","chua thu lai","chua kiem tra lai","voi vang ket luan"],["20 don vi khac","thu lai","kiem tra lai"]]],
+ verdictKeys:[["dat"],["1/40","1 trong 40"],["khong qua"]],
+ model:"<ul><li><b>Thao tác đúng — khung 2.2:</b> thực hiện đủ 20 đơn vị, cho thuốc vào ống nghiệm có nắp đậy kín.</li><li><b>Thao tác sai 1 — khung 2.3:</b> lắc mạnh tạo bọt khí rồi soi ngay, bọt khí dễ nhầm với tiểu phân; sửa lại là lắc nhẹ hay lộn đi, lộn lại chậm, tránh tạo bọt khí.</li><li><b>Đánh giá sai 2 — khung 2.7:</b> ghi kết luận đạt ngay khi lần đầu có 1/20 đơn vị có tiểu phân; sửa lại là kiểm tra lại với 20 đơn vị khác lấy ngẫu nhiên rồi mới kết luận theo tổng số trong 40 đơn vị.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> kiểm tra tiếp 0/20, tổng 1/40, không quá một đơn vị trong 40 nên đạt.</li></ul>"},
+{id:3,title:"Chỉ tiêu 3 — Giới hạn thể tích",video:"clip-chi-tieu-3.mp4",
+ req:"Yêu cầu: thể tích mỗi đơn vị ≥ 90% thể tích ghi trên nhãn (≥ 4,5 ml), thể tích trung bình không dưới thể tích ghi trên nhãn (5 ml). Lấy ngẫu nhiên 10 chai, xác định thể tích từng chai bằng bơm tiêm chuẩn hoặc ống đong chuẩn sạch, khô, độ chính xác phù hợp. Nếu có 1 chai không đạt thì kiểm tra lại lần hai với 20 đơn vị khác; đạt khi thể tích trung bình của 30 đơn vị ≥ thể tích ghi nhãn và không quá 1 đơn vị dưới 90% (loại ≤ 60 ml).",
+ frames:[["3.1","Thẻ chỉ tiêu, chai thuốc và ống đong"],["3.2","Lấy ngẫu nhiên 10 chai, ống đong chuẩn sạch khô"],["3.3","Ống đong còn ướt, giọt nước trên thành"],["3.4","Đo thể tích từng chai, ghi từng đơn vị"],["3.5","Cầm nghiêng ống đong đọc mức thể tích"],["3.6","Bảng thể tích 10 chai, nhỏ nhất 4,8 ml"],["3.7","Ghi sổ: trung bình 5,02 ml, 90% nhãn 4,5 ml"],["3.8","Đối chiếu giới hạn thể tích"]],
+ correct:"3.2",wrong:["3.3","3.5"],
+ missingOpts:["Chưa lấy đủ 10 chai để thử","Chưa ghi thể tích từng đơn vị","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý tình trạng ống đong ở một khung so với yêu cầu sạch, khô, và tư thế ống đong khi đọc mức thể tích ở một khung khác.",
+ errKeys:[[["ong dong uot","con uot","giot nuoc","chua kho"],["sach kho","lam kho","ong dong kho"]],
+          [["cam nghieng","doc khi nghieng","nghieng ong"],["mat phang","mat ngang","dat phang","thang dung"]]],
+ verdictKeys:[["dat"],["4,8","4.8"],["5,02","5.02"]],
+ model:"<ul><li><b>Thao tác đúng — khung 3.2:</b> lấy ngẫu nhiên đủ 10 chai và chuẩn bị ống đong chuẩn sạch, khô, độ chính xác phù hợp.</li><li><b>Thao tác sai 1 — khung 3.3:</b> dùng ống đong còn ướt, nước đọng làm sai thể tích đo; sửa lại là dùng ống đong chuẩn sạch, khô.</li><li><b>Thao tác sai 2 — khung 3.5:</b> cầm nghiêng ống đong khi đọc mức thể tích; sửa lại là đặt ống đong trên mặt phẳng, mắt ngang mặt thoáng rồi đọc.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> chai nhỏ nhất 4,8 ml ≥ 4,5 ml và thể tích trung bình 5,02 ml không dưới 5 ml nên đạt, không phải thử lại.</li></ul>"},
+{id:4,title:"Chỉ tiêu 4 — pH",video:"clip-chi-tieu-4.mp4",
+ req:"Yêu cầu: dung dịch chế phẩm có pH từ 6,00 đến 7,70. Đo trên pH kế với cặp điện cực Calomel – thủy tinh (Phụ lục 6.2), thể tích dung dịch đo khoảng 10 ml.",
+ frames:[["4.1","Thẻ chỉ tiêu, pH kế và điện cực"],["4.2","Cốc mẫu khoảng 10 ml"],["4.3","Nhúng điện cực vào chai thuốc 5 ml"],["4.4","Ghi thông tin mẫu, giới hạn pH"],["4.5","Ghi số khi màn hình còn dao động"],["4.6","Rút điện cực, đặt vào giá đỡ"],["4.7","Đối chiếu 6,85 với giới hạn 6,00–7,70"]],
+ correct:"4.2",wrong:["4.3","4.5"],
+ missingOpts:["Chưa chuẩn bị cốc mẫu khoảng 10 ml","Chưa ghi thông tin mẫu vào sổ tay","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý thể tích dung dịch mà điện cực được nhúng vào so với thể tích đo khoảng 10 ml, và thời điểm ghi số so với trạng thái của màn hình pH kế.",
+ errKeys:[[["chai 5 ml","chai thuoc","khong du the tich","it mau"],["10 ml","khoang 10","coc"]],
+          [["chua on dinh","dang dao dong","con thay doi","ghi ngay","chua cho"],["on dinh","cho on dinh","doi on dinh"]]],
+ verdictKeys:[["dat"],["6,85","6.85"],["6,00","7,70","6.00","7.70","gioi han"]],
+ model:"<ul><li><b>Thao tác đúng — khung 4.2:</b> chuẩn bị cốc chứa khoảng 10 ml dung dịch chế phẩm, đo trên pH kế với cặp điện cực Calomel – thủy tinh.</li><li><b>Thao tác sai 1 — khung 4.3:</b> nhúng điện cực thẳng vào chai thuốc 5 ml, không đủ thể tích dung dịch đo khoảng 10 ml; sửa lại là đo trong cốc chứa khoảng 10 ml dung dịch chế phẩm.</li><li><b>Kỹ thuật sai 2 — khung 4.5:</b> ghi số ngay khi màn hình pH kế còn thay đổi liên tục (6,71 → 6,79 → 6,85), chưa ổn định; sửa lại là chờ màn hình ổn định rồi mới ghi kết quả pH = 6,85 với hai chữ số sau dấu phẩy.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> 6,85 nằm trong giới hạn 6,00–7,70 nên đạt.</li></ul>"},
+{id:5,title:"Chỉ tiêu 5 — Định tính",video:"clip-chi-tieu-5.mp4",
+ req:"Yêu cầu: có phản ứng hóa học đặc trưng của neomycin sulfat và dexamethason natri phosphat hoặc dexamethason. Neomycin: pyridin + ninhydrin 0,1%, đun cách thủy 65–70 °C 5–10 phút cho màu tím đậm; HCl + BaCl2, để yên 10 phút cho tủa trắng. Dexamethason: HCl loãng + INH 0,05% trong methanol, đun cách thủy 65–70 °C 5–10 phút cho màu vàng; xanh tetrazolium 1% trong methanol + NaOH/methanol + tetramethylamonium hydroxyd 10%, lắc đều, để tránh ánh sáng cho màu hồng tím.",
+ frames:[["5.1","Thẻ chỉ tiêu, bể cách thủy, ống phản ứng"],["5.2","Neomycin: 2 ml + pyridin + ninhydrin"],["5.3","Đun cách thủy bể sôi 100 °C"],["5.4","Neomycin: HCl + BaCl2, tủa trắng"],["5.5","Ống ninhydrin màu tím đậm"],["5.6","Dexamethason: HCl loãng + INH, màu vàng"],["5.7","Tetrazolium để dưới ánh sáng mạnh"],["5.8","Ghi hiện tượng vào sổ tay"],["5.9","Để tránh ánh sáng, màu hồng tím"]],
+ correct:"5.4",wrong:["5.3","5.7"],
+ missingOpts:["Chưa để yên 10 phút phản ứng BaCl2","Chưa đun cách thủy phản ứng INH","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý nhiệt độ bể cách thủy ở một khung so với khoảng 65–70 °C, và điều kiện ánh sáng của ống phản ứng tetrazolium.",
+ errKeys:[[["100","nuoc soi","be soi","qua nong"],["65","70","65-70","65–70"]],
+          [["anh sang manh","duoi anh sang","cua so","khong tranh sang"],["tranh anh sang","che toi","de toi"]]],
+ verdictKeys:[["dat"],["tim dam"],["tua trang"],["vang"],["hong tim"]],
+ model:"<ul><li><b>Thao tác đúng — khung 5.4:</b> 0,5 ml chế phẩm + 0,5 ml HCl + 1 ml BaCl2, lắc đều, để yên 10 phút, xuất hiện tủa trắng đặc trưng của neomycin sulfat.</li><li><b>Thao tác sai 1 — khung 5.3:</b> đun cách thủy trong bể sôi 100 °C; sửa lại là đun cách thủy ở 65–70 °C trong 5–10 phút.</li><li><b>Thao tác sai 2 — khung 5.7:</b> để ống phản ứng tetrazolium dưới ánh sáng mạnh; sửa lại là lắc đều và để tránh ánh sáng (hay đun cách thủy 5 phút) để dung dịch có màu hồng tím.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> đủ bốn hiện tượng tím đậm, tủa trắng, vàng, hồng tím nên đạt định tính cả hai hoạt chất.</li></ul>"},
+{id:6,title:"Chỉ tiêu 6 — Định lượng",video:"clip-chi-tieu-6.mp4",
+ req:"Yêu cầu: dexamethason natri phosphat đạt 90–110% hàm lượng ghi trên nhãn cho 100 ml, tương ứng 99–121 mg/100 ml. Dung dịch đối chiếu gốc khoảng 550 µg/ml (cân 55 mg pha thành 100 ml, pha ngay khi sử dụng); dung dịch đối chiếu loãng hút 1 ml pha thành 50 ml; dung dịch thử hút 1 ml chế phẩm pha thành 100 ml. Đo độ hấp thu ở 241 nm, cốc đo dày 1 cm, mẫu trắng là nước cất (Phụ lục 4.1). Y (mg/100 ml) = At/Ac × Cc × 10.",
+ frames:[["6.1","Thẻ chỉ tiêu, pipet và bình định mức"],["6.2","Cân 55,0 mg chuẩn pha thành 100 ml"],["6.3","Hút 1 ml đối chiếu gốc pha thành 100 ml"],["6.4","Dung dịch thử 1 ml chế phẩm thành 100 ml"],["6.5","Đối chiếu loãng 1 ml thành 50 ml"],["6.6","Đặt máy UV-Vis ở 361 nm"],["6.7","Cốc đo 1 cm, mẫu trắng nước cất"],["6.8","Đo 241 nm, At = 0,418, Ac = 0,440"],["6.9","Tính Y = 104,5 mg/100 ml"],["6.10","Đối chiếu 99–121 mg/100 ml"]],
+ correct:"6.2",wrong:["6.3","6.6"],
+ missingOpts:["Chưa đặt mẫu trắng là nước cất","Chưa pha dung dịch thử 1 ml thành 100 ml","Không thiếu bước nào"],missingOk:2,
+ hint:"Chú ý thể tích bình định mức khi pha loãng dung dịch đối chiếu gốc, và bước sóng đặt trên máy UV-Vis so với 241 nm.",
+ errKeys:[[["100 ml","pha thanh 100","loang gap doi","sai the tich pha"],["50 ml","pha thanh 50"]],
+          [["361","sai buoc song"],["241"]]],
+ verdictKeys:[["dat"],["104,5","104.5"],["99","121"]],
+ model:"<ul><li><b>Thao tác đúng — khung 6.2:</b> cân chính xác 55,0 mg chất chuẩn pha thành 100 ml ngay khi sử dụng, dung dịch đối chiếu gốc khoảng 550 µg/ml.</li><li><b>Thao tác sai 1 — khung 6.3:</b> hút 1 ml dung dịch đối chiếu gốc pha thành 100 ml; sửa lại là pha thành 50 ml, Cc = 550 × 1/50 = 11,0 µg/ml.</li><li><b>Thao tác sai 2 — khung 6.6:</b> đặt máy đo ở 361 nm; sửa lại là đo độ hấp thu ở 241 nm, cốc đo dày 1 cm, mẫu trắng là nước cất.</li><li><b>Bước còn thiếu:</b> không thiếu bước nào.</li><li><b>Đánh giá:</b> Y = 0,418/0,440 × 11,0 × 10 = 104,5 mg/100 ml, tương ứng 95,0%, trong giới hạn 99–121 mg/100 ml nên đạt.</li></ul>"}
+];
+const gv=new URLSearchParams(location.search).get("gv")==="1";
+if(gv)document.body.classList.add("gv");
+const state={};let unlocked=8,current=1;
+const nav=document.getElementById("nav"),main=document.getElementById("main");
+function norm(s){return (s||"").toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"").replace(/đ/g,"d");}
+function hit(text,groups){const t=norm(text);return groups.every(g=>g.some(k=>t.includes(norm(k))));}
+DATA.forEach(d=>{
+  state[d.id]={selected:new Set(),attempts:0,done:false};
+  const b=document.createElement("button");b.id="nav"+d.id;b.textContent=d.title.replace("Chỉ tiêu ","");
+  b.onclick=()=>show(d.id);nav.appendChild(b);
+  const sec=document.createElement("section");sec.className="ind";sec.id="sec"+d.id;
+  sec.innerHTML=`
+   <h2>${d.title}</h2><div class="req">${d.req}</div>
+   <video controls preload="metadata" playsinline src="${d.video}"></video>
+   <div class="quiz">
+    <p class="debai">Hãy xem clip ${d.title.toLowerCase()}, chọn các khung hình có lỗi sai trong thao tác, kỹ thuật hoặc quá trình đánh giá, rồi điền lỗi sai phát hiện và cách chỉnh sửa cho từng khung đã chọn:</p>
+    <button class="reveal-frames" type="button" aria-expanded="false">Hãy chọn khung hình có lỗi sai</button>
+    <div class="frame-picker" hidden>
+      <p><b>1) Tích chọn nút của khung hình có lỗi sai.</b> Số khung tương ứng nhãn nhỏ trong clip.</p>
+      <div class="frame-buttons">${d.frames.map(f=>`<button class="frame-choice" type="button" data-code="${f[0]}" aria-pressed="false">Khung ${f[0]}</button>`).join("")}</div>
+      <div class="error-details">${d.frames.map(f=>`
+        <div class="error-detail" data-code="${f[0]}" hidden>
+          <h3>Khung ${f[0]}</h3>
+          <label for="err${d.id}-${f[0]}">Lỗi sai phát hiện là gì:</label>
+          <textarea class="error-text" id="err${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Lỗi sai trong khung này là …"></textarea>
+          <label for="fix${d.id}-${f[0]}">Cách chỉnh sửa:</label>
+          <textarea class="fix-text" id="fix${d.id}-${f[0]}" data-code="${f[0]}" placeholder="Cách thực hiện đúng là …"></textarea>
+        </div>`).join("")}
+      </div>
+    </div>
+    <fieldset><legend>2) Bước nào còn thiếu trong clip?</legend>
+      ${d.missingOpts.map((o,i)=>`<label class="opt"><input type="radio" name="miss${d.id}" value="${i}"> ${o}</label>`).join("")}
+    </fieldset>
+    <fieldset><legend>3) Đánh giá kết quả chỉ tiêu này</legend>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="dat"> Đạt</label>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="khong"> Không đạt</label>
+      <label class="opt"><input type="radio" name="ver${d.id}" value="thulai"> Chưa kết luận được, phải thử lại</label>
+      <textarea id="verTxt${d.id}" placeholder="Căn cứ giới hạn: …" style="margin-top:8px"></textarea>
+    </fieldset>
+    <button class="submit" type="button">Nộp nhận xét</button>
+    <div class="feedback"></div>
+    <div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3>${d.model}</div>
+   </div>`;
+  main.appendChild(sec);
+  const picker=sec.querySelector(".frame-picker"),reveal=sec.querySelector(".reveal-frames");
+  reveal.onclick=()=>{
+    picker.hidden=!picker.hidden;
+    reveal.setAttribute("aria-expanded",String(!picker.hidden));
+    reveal.textContent=picker.hidden?"Hãy chọn khung hình có lỗi sai":"Ẩn các nút khung hình";
+  };
+  sec.querySelectorAll(".frame-choice").forEach(btn=>{
+    btn.onclick=()=>{
+      const code=btn.dataset.code,st=state[d.id],detail=sec.querySelector(`.error-detail[data-code="${code}"]`);
+      if(st.selected.has(code)){st.selected.delete(code);btn.setAttribute("aria-pressed","false");detail.hidden=true;}
+      else{st.selected.add(code);btn.setAttribute("aria-pressed","true");detail.hidden=false;}
+    };
+  });
+  sec.querySelector(".submit").onclick=()=>grade(d,sec);
+});
+const fin=document.createElement("section");fin.className="ind";fin.id="sec7";
+fin.innerHTML=`<h2>Câu hỏi tổng hợp cuối bài</h2>
+<table><tr><th>Chỉ tiêu</th><th>Kết quả minh họa</th><th>Yêu cầu</th></tr>
+<tr><td>Tính chất</td><td>Không màu, không mùi</td><td>Không màu/vàng nhạt, không mùi</td></tr>
+<tr><td>Độ trong</td><td>1/40 đơn vị có tiểu phân</td><td>Không quá 1/40</td></tr>
+<tr><td>Giới hạn thể tích</td><td>Nhỏ nhất 4,8 ml; trung bình 5,02 ml</td><td>Mỗi chai ≥ 4,5 ml; trung bình ≥ 5 ml</td></tr>
+<tr><td>pH</td><td>6,85</td><td>6,00–7,70</td></tr>
+<tr><td>Định tính</td><td>Tím đậm, tủa trắng, vàng, hồng tím</td><td>Đủ phản ứng hai hoạt chất</td></tr>
+<tr><td>Định lượng</td><td>104,5 mg/100 ml (95,0%)</td><td>99–121 mg/100 ml</td></tr></table>
+<p class="debai">Hãy kết luận mẫu thuốc nhỏ mắt Polydeson minh họa đạt hay không đạt yêu cầu kiểm nghiệm của bài, và chỉ ra chỉ tiêu sát giới hạn nhất.</p>
+<label class="opt"><input type="radio" name="finVer" value="dat"> Mẫu đạt yêu cầu kiểm nghiệm</label>
+<label class="opt"><input type="radio" name="finVer" value="khong"> Mẫu không đạt yêu cầu kiểm nghiệm</label>
+<textarea id="finTxt" placeholder="Chỉ tiêu sát giới hạn nhất là … vì …" style="margin-top:8px"></textarea>
+<button class="submit" type="button">Nộp kết luận</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Mẫu đạt vì cả 6 chỉ tiêu đều đạt. Chỉ tiêu sát giới hạn nhất là độ trong: 1/40 đơn vị có tiểu phân, đúng bằng mức tối đa cho phép “không quá một đơn vị trong 40 đơn vị”, nên vẫn đạt; nếu kiểm tra tiếp có thêm một đơn vị có tiểu phân (2/40) thì không đạt.</p></div>`;
+main.appendChild(fin);
+const fb=document.createElement("button");fb.id="nav7";fb.textContent="Tổng hợp";fb.onclick=()=>show(7);nav.appendChild(fb);
+let finAttempts=0,finDone=false;
+fin.querySelector(".submit").onclick=()=>{
+  if(finDone)return;
+  const v=(fin.querySelector('input[name=finVer]:checked')||{}).value;
+  const t=document.getElementById("finTxt").value.trim();
+  const box=fin.querySelector(".feedback");
+  if(!v||t.length<10){box.className="feedback hint";box.innerHTML="<h3>Bạn chưa trả lời đầy đủ.</h3><p>Hãy chọn kết luận đạt/không đạt và ghi ngắn chỉ tiêu sát giới hạn nhất kèm lý do rồi nộp lại. Lần nộp chưa đầy đủ này không tính là một lần làm.</p>";return;}
+  const parts={"kết luận đạt/không đạt của mẫu":v==="dat",
+    "chỉ tiêu sát giới hạn nhất kèm căn cứ":hit(t,[["do trong"],["1/40","1 trong 40"],["khong qua","toi da","sat gioi han","dung bang"]])};
+  const allOk=Object.values(parts).every(Boolean);
+  finAttempts++;
+  if(allOk||finAttempts>=2){
+    finDone=true;
+    fin.querySelector(".submit").disabled=true;
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận câu tổng hợp.</h3><p>Hãy chuyển sang hoạt động Post-test ở mục lục phía trên. Đáp án chi tiết sẽ được thảo luận trên lớp.</p>`;
+    checkCompletion();
+    show(current);
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${finAttempts}</h3><p>Gợi ý ôn tập: so từng kết quả minh họa với giới hạn của nó và tìm chỉ tiêu chạm đúng biên giới hạn. Hãy xem lại bảng kết quả và nộp lần 2.</p>`;
+  }
+};
+
+const post=document.createElement("section");post.className="ind";post.id="sec8";
+post.innerHTML=`<h2>Hoạt động Post-test nhiều hình thức</h2>
+<div class="req">Hãy hoàn thiện cả 6 hoạt động dưới đây. Mỗi hoạt động làm tối đa 2 lần; sau mỗi lần nộp, trang cho biết hoạt động đó đúng hay chưa đúng, bạn đã đúng bao nhiêu trên 6 hoạt động và tỉ lệ phần trăm đúng, kèm gợi ý ôn tập chung, nhưng không hiện đáp án cụ thể. Đáp án chi tiết sẽ được thảo luận trên lớp.</div>
+<div class="lan3-banner" id="lan3Notice"></div>
+<div class="gv-answer"><h3>Hướng dẫn giáo viên — mở lần ba tính điểm</h3><p>Sau khi kết thúc buổi thực hành trên lớp, gửi cho sinh viên địa chỉ trang này kèm tham số <b>?lan3=10</b> để mở lần ba tính điểm với thời gian làm bài 10 phút; đổi số sau dấu bằng để chọn thời lượng khác, ví dụ ?lan3=15 là 15 phút, ?lan3=1 mở lần ba với thời lượng mặc định 10 phút. Đồng hồ đếm ngược bắt đầu khi sinh viên mở link, hết giờ trang tự nộp và khóa bài. Sinh viên nộp một lượt đủ 6 hoạt động; sau khi nộp hoặc hết giờ, trang hiện kết quả, tỉ lệ phần trăm và đáp án, sinh viên không sửa bài được nữa.</p></div>
+
+<article class="post-card" id="post1">
+<h3>Post-test 1 — Tính chất: điền vào chỗ trống</h3>
+<p class="debai">Hãy hoàn thiện dòng ghi sổ tay cho mẫu quan sát dưới ánh sáng ban ngày thấy dung dịch không màu, không mùi.</p>
+<p>“Tính chất: dung dịch <input class="inline-input" type="text" id="pt1a" autocomplete="off" placeholder="màu quan sát thực tế">, <input class="inline-input" type="text" id="pt1b" autocomplete="off" placeholder="mùi quan sát thực tế">. Về vị, sinh viên <input class="inline-input" type="text" id="pt1c" autocomplete="off" placeholder="ghi thế nào?"> vì không nếm thử thuốc nhỏ mắt.”</p>
+<button class="submit" type="button">Nộp hoạt động 1</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Dung dịch không màu, không mùi. Về vị: không ghi nhận xét vị (không ghi “vị mặn, hơi đắng”) vì sinh viên chỉ quan sát màu/mùi, không nếm thử thuốc nhỏ mắt.</p></div>
+</article>
+
+<article class="post-card" id="post2">
+<h3>Post-test 2 — Độ trong: sắp xếp thứ tự</h3>
+<p class="debai">Hãy bấm chọn các bước thử độ trong theo đúng thứ tự thực hiện.</p>
+<div class="order-list">
+<button class="order-step" type="button" data-step="3"><span class="num">?</span><span>Quan sát khoảng 5 giây trước bảng trắng</span></button>
+<button class="order-step" type="button" data-step="1"><span class="num">?</span><span>Cho thuốc vào ống nghiệm có nắp đậy kín, đủ 20 đơn vị</span></button>
+<button class="order-step" type="button" data-step="5"><span class="num">?</span><span>Nếu không quá 1 đơn vị có tiểu phân, kiểm tra lại 20 đơn vị khác</span></button>
+<button class="order-step" type="button" data-step="2"><span class="num">?</span><span>Lắc nhẹ hay lộn chậm từng đơn vị, tránh tạo bọt khí</span></button>
+<button class="order-step" type="button" data-step="4"><span class="num">?</span><span>Quan sát lặp lại khoảng 5 giây trước bảng đen</span></button>
+</div>
+<button class="reset-order" type="button" id="pt2Reset">Chọn lại thứ tự</button><br>
+<button class="submit" type="button">Nộp hoạt động 2</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Thứ tự đúng: 1) cho thuốc vào ống nghiệm nắp kín, 20 đơn vị; 2) lắc nhẹ hay lộn chậm, tránh tạo bọt khí; 3) quan sát khoảng 5 giây trước bảng trắng; 4) quan sát lặp lại trước bảng đen; 5) nếu không quá 1 đơn vị có tiểu phân, kiểm tra lại 20 đơn vị khác; đạt khi không quá 1/40 đơn vị có tiểu phân.</p></div>
+</article>
+
+<article class="post-card" id="post3">
+<h3>Post-test 3 — Giới hạn thể tích: đánh giá phép thử</h3>
+<p class="debai">Hãy đánh giá phép thử chỉ tiêu giới hạn thể tích với kết quả thực nghiệm dưới đây.</p>
+<p>Mười chai thuốc nhỏ mắt ghi nhãn 5 ml đo được thể tích (ml): 5,2; 4,9; 5,1; 5,0; 4,8; 5,2; 5,1; 4,9; 5,0; 5,1.</p>
+<p><label for="pt3Write"><b>Trình bày cách đánh giá và cách viết sổ tay cho phép thử này:</b></label></p>
+<textarea id="pt3Write" placeholder="Trình bày 90% thể tích ghi nhãn, chai nhỏ nhất, thể tích trung bình, kết luận và dòng ghi sổ tay…"></textarea>
+<p class="debai">Hãy lựa chọn kết luận của phép thử:</p>
+<label class="opt"><input type="radio" name="pt3Ver" value="dat"> Đạt</label>
+<label class="opt"><input type="radio" name="pt3Ver" value="khong"> Không đạt</label>
+<label class="opt"><input type="radio" name="pt3Ver" value="thulai"> Chưa kết luận, cần thử lại</label>
+<label class="opt"><input type="radio" name="pt3Ver" value="thieudukien"> Không đủ dữ kiện để kết luận</label>
+<p><label for="pt3Explain"><b>Giải thích:</b></label></p>
+<textarea id="pt3Explain" placeholder="Giải thích ngắn căn cứ đánh giá: so số liệu với giới hạn/mức chất lượng…"></textarea>
+<button class="submit" type="button">Nộp hoạt động 3</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Cách đánh giá: 90% thể tích ghi nhãn = 4,5 ml; chai nhỏ nhất 4,8 ml, mọi chai đều ≥ 4,5 ml. Tổng thể tích = 50,3 ml, thể tích trung bình = 5,03 ml, không dưới thể tích ghi nhãn 5 ml. Phép thử đạt, không phải thử lại.</p><p>Dòng viết sổ tay mẫu: “Giới hạn thể tích: nhỏ nhất 4,8 ml (90% nhãn = 4,5 ml), thể tích trung bình 5,03 ml — Đạt.” Ghi kết quả thực tế kèm kết luận, không chỉ ghi “Đạt”.</p><p>Lựa chọn đúng: <b>Đạt, không phải thử lại</b>.</p><p>Lựa chọn đúng: <b>Đạt</b>. Giải thích mẫu: chai nhỏ nhất 4,8 ml không dưới 90% thể tích ghi nhãn (4,5 ml) và thể tích trung bình 5,03 ml không dưới 5 ml ghi nhãn nên đạt, không phải thử lại.</p></div>
+</article>
+
+<article class="post-card" id="post4">
+<h3>Post-test 4 — pH</h3>
+<p class="debai">Hãy ghi giá trị pH vào sổ tay và đánh giá đạt hay không đạt theo yêu cầu 6,00–7,70, với kết quả pH kế hiển thị ổn định pH = 6,846.</p>
+<p><label>Dòng ghi sổ tay: pH = <input type="text" inputmode="decimal" id="pt4Value" autocomplete="off" placeholder="ghi giá trị pH"></label></p>
+<label class="opt"><input type="radio" name="pt4Ver" value="dat"> Đạt</label>
+<label class="opt"><input type="radio" name="pt4Ver" value="khong"> Không đạt</label>
+<label class="opt"><input type="radio" name="pt4Ver" value="thulai"> Chưa kết luận, cần thử lại</label>
+<label class="opt"><input type="radio" name="pt4Ver" value="thieudukien"> Không đủ dữ kiện để kết luận</label>
+<p><label for="pt4Basis"><b>Giải thích:</b></label></p>
+<textarea id="pt4Basis" placeholder="Giải thích căn cứ: so số liệu với giới hạn/mức chất lượng…"></textarea>
+<button class="submit" type="button">Nộp hoạt động 4</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Giá trị pH kế hiển thị 6,846 có ba chữ số sau dấu phẩy; làm tròn về hai chữ số sau dấu phẩy được 6,85. Dòng viết sổ tay: “pH = 6,85”. Giá trị 6,85 nằm trong giới hạn 6,00–7,70 nên đạt.</p><p>Lựa chọn đúng: <b>Đạt</b>. Giải thích mẫu: 6,846 làm tròn thành 6,85, nằm trong giới hạn 6,00–7,70 nên đạt.</p></div>
+</article>
+
+<article class="post-card" id="post5">
+<h3>Post-test 5 — Định tính: nối cột</h3>
+<p class="debai">Hãy nối mỗi phản ứng định tính với hiện tượng đạt yêu cầu.</p>
+<div class="match-row"><label for="pt5a">Neomycin + pyridin + ninhydrin 0,1%, đun cách thủy 65–70 °C</label>
+<select id="pt5a"><option value="">Chọn hiện tượng</option><option value="a">Tủa trắng</option><option value="b">Màu tím đậm</option><option value="c">Màu vàng</option><option value="d">Màu hồng tím</option></select></div>
+<div class="match-row"><label for="pt5b">Neomycin + HCl + BaCl2, lắc đều, để yên 10 phút</label>
+<select id="pt5b"><option value="">Chọn hiện tượng</option><option value="a">Màu tím đậm</option><option value="b">Màu hồng tím</option><option value="c">Tủa trắng</option><option value="d">Màu vàng</option></select></div>
+<div class="match-row"><label for="pt5c">Dexamethason + HCl loãng + INH 0,05% trong methanol, đun cách thủy 65–70 °C</label>
+<select id="pt5c"><option value="">Chọn hiện tượng</option><option value="a">Màu hồng tím</option><option value="b">Tủa trắng</option><option value="c">Màu tím đậm</option><option value="d">Màu vàng</option></select></div>
+<div class="match-row"><label for="pt5d">Dexamethason + xanh tetrazolium + NaOH/methanol + tetramethylamonium hydroxyd, để tránh ánh sáng</label>
+<select id="pt5d"><option value="">Chọn hiện tượng</option><option value="a">Màu vàng</option><option value="b">Màu hồng tím</option><option value="c">Tủa trắng</option><option value="d">Màu tím đậm</option></select></div>
+<button class="submit" type="button">Nộp hoạt động 5</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Neomycin với pyridin + ninhydrin cho màu tím đậm; neomycin với HCl + BaCl2 cho tủa trắng; dexamethason với HCl loãng + INH cho màu vàng; dexamethason với xanh tetrazolium cho màu hồng tím.</p></div>
+</article>
+
+<article class="post-card" id="post6">
+<h3>Post-test 6 — Định lượng: tính toán ngắn</h3>
+<p class="debai">Hãy tính hàm lượng dexamethason natri phosphat trong 100 ml chế phẩm và đánh giá kết quả kèm căn cứ.</p>
+<p>Đo độ hấp thu ở 241 nm: dung dịch thử At = 0,462, dung dịch đối chiếu Ac = 0,440, nồng độ dung dịch đối chiếu loãng Cc = 11,0 µg/ml. Công thức Y (mg/100 ml) = At/Ac × Cc × 10.</p>
+<p><label>Hàm lượng tính được Y (mg/100 ml): <input type="text" inputmode="decimal" id="pt6Value" autocomplete="off" placeholder="Ví dụ: 104,5"></label></p>
+<label class="opt"><input type="radio" name="pt6Ver" value="dat"> Đạt</label>
+<label class="opt"><input type="radio" name="pt6Ver" value="khong"> Không đạt</label>
+<label class="opt"><input type="radio" name="pt6Ver" value="thulai"> Chưa kết luận, cần thử lại</label>
+<label class="opt"><input type="radio" name="pt6Ver" value="thieudukien"> Không đủ dữ kiện để kết luận</label>
+<p><label for="pt6Basis"><b>Giải thích:</b></label></p>
+<textarea id="pt6Basis" placeholder="Giải thích căn cứ: so số liệu với giới hạn/mức chất lượng…"></textarea>
+<button class="submit" type="button">Nộp hoạt động 6</button><div class="feedback"></div>
+<div class="gv-answer"><h3>Đáp án mẫu (giáo viên)</h3><p>Y = 0,462/0,440 × 11,0 × 10 = 115,5 mg/100 ml, tương ứng 105,0% hàm lượng ghi trên nhãn, nằm trong giới hạn 99–121 mg/100 ml (90–110%) nên đạt.</p><p>Lựa chọn đúng: <b>Đạt</b>. Giải thích mẫu: hàm lượng Y khoảng 115,5 mg/100 ml nằm trong giới hạn 99–121 mg/100 ml nên đạt.</p></div>
+</article>
+
+<div id="completion" class="completion-box" hidden>
+<h3 style="margin:0 0 8px">Bạn đã hoàn thiện hoạt động</h3>
+<p>Bạn đã trả lời đầy đủ câu hỏi của cả 6 chỉ tiêu, câu tổng hợp và 6 hoạt động Post-test. Hãy chụp hoặc lưu màn hình hoàn thành này để đối chiếu khi vào lớp nếu giảng viên yêu cầu.</p>
+<p id="completionScore"></p>
+<p><b>Đáp án chi tiết sẽ được thảo luận trên lớp.</b></p>
+</div>`;
+main.appendChild(post);
+const pb=document.createElement("button");pb.id="nav8";pb.textContent="Post-test";pb.onclick=()=>show(8);nav.appendChild(pb);
+const postState={};let orderPick=[];const postValidators={},postHints={};
+function postScore(){const c=[1,2,3,4,5,6].filter(i=>postState[i]&&postState[i].correct).length;return{c,p:Math.round(c/6*100)};}
+function criteriaScore(){const c=[1,2,3,4,5,6].filter(i=>state[i].correct).length;return{c,p:Math.round(c/6*100)};}
+function parseNum(v){const n=Number(String(v||"").trim().replace(",","."));return Number.isFinite(n)?n:null;}
+function radioVal(name){const el=post.querySelector(`input[name=${name}]:checked`);return el?el.value:"";}
+function submitPost(n,validate,hint){
+  const card=document.getElementById("post"+n),box=card.querySelector(".feedback");
+  const st=postState[n]||(postState[n]={attempts:0,done:false});
+  if(st.done)return;
+  const result=validate();
+  if(result.missing&&result.missing.length){
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Bạn chưa trả lời đầy đủ.</h3><p>Còn thiếu: ${result.missing.join("; ")}. Hãy bổ sung rồi nộp lại; lần nộp chưa đầy đủ này không tính là một lần làm.</p>`;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});return;
+  }
+  st.attempts++;
+  const parts=result.parts,allOk=Object.values(parts).every(Boolean);
+  st.correct=allOk;
+  const sc=postScore();
+  const scoreLine=`<p><b>Hoạt động Post-test ${n}: ${allOk?"Đúng":"Chưa đúng"}.</b> Hiện tại bạn đã đúng ${sc.c}/6 hoạt động Post-test (${sc.p}%).</p>`;
+  if(allOk||st.attempts>=2){
+    st.done=true;card.querySelector(".submit").disabled=true;
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận hoàn thành hoạt động Post-test ${n}.</h3>${scoreLine}<p>Đáp án chi tiết sẽ được thảo luận trên lớp.</p>`;
+checkCompletion();
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${st.attempts}</h3>${scoreLine}<p>Gợi ý ôn tập: ${hint}</p><p>Hãy xem lại yêu cầu của chỉ tiêu và nộp lần 2.</p>`;
+  }
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+postValidators[1]=()=>{
+  const a=document.getElementById("pt1a").value.trim(),b=document.getElementById("pt1b").value.trim(),c=document.getElementById("pt1c").value.trim();
+  const missing=[];if(!a)missing.push("điền màu quan sát thực tế");if(!b)missing.push("điền mùi quan sát thực tế");if(!c)missing.push("điền cách ghi về vị");
+  if(missing.length)return{missing};
+  return{parts:{"ghi màu quan sát thực tế của mẫu":norm(a).includes("khong mau"),
+    "ghi mùi quan sát thực tế của mẫu":norm(b).includes("khong mui"),
+    "không ghi nhận xét vị vì không nếm thử":hit(c,[["khong ghi","khong nhan xet","de trong","khong nem"]])&&!norm(c).includes("man")}};
+};postHints[1]="ghi nhận xét quan sát thực tế của mẫu; sinh viên chỉ quan sát màu và mùi, không nếm thử thuốc nhỏ mắt nên không ghi nhận xét vị.";
+post.querySelectorAll(".order-step").forEach(btn=>btn.onclick=()=>{
+  const step=Number(btn.dataset.step);
+  if(orderPick.includes(step))return;
+  orderPick.push(step);btn.classList.add("selected");
+  btn.querySelector(".num").textContent=orderPick.length;
+});
+document.getElementById("pt2Reset").onclick=()=>{
+  orderPick=[];post.querySelectorAll(".order-step").forEach(btn=>{btn.classList.remove("selected");btn.querySelector(".num").textContent="?";});
+};
+postValidators[2]=()=>{
+  if(orderPick.length<5)return{missing:["bấm chọn đủ 5 bước theo thứ tự"]};
+  return{parts:{"chuẩn bị 20 đơn vị và tránh tạo bọt khí trước khi soi":orderPick[0]===1&&orderPick[1]===2,
+    "thứ tự soi bảng trắng rồi bảng đen":orderPick[2]===3&&orderPick[3]===4,
+    "kiểm tra lại 20 đơn vị khác khi không quá 1 đơn vị có tiểu phân":orderPick[4]===5}};
+};postHints[2]="soi bảng trắng khoảng 5 giây rồi mới lặp lại trước bảng đen; nếu không quá 1 đơn vị có tiểu phân thì kiểm tra lại 20 đơn vị khác.";
+postValidators[3]=()=>{
+  const write=document.getElementById("pt3Write").value.trim(),ver=radioVal("pt3Ver"),explain=document.getElementById("pt3Explain").value.trim();
+  const missing=[];if(write.length<20)missing.push("trình bày cách đánh giá và cách viết sổ tay cho phép thử giới hạn thể tích");if(!ver)missing.push("lựa chọn kết luận của phép thử");
+  if(explain.length<10)missing.push("ghi giải thích căn cứ đánh giá");
+  if(missing.length)return{missing};
+  return{parts:{"90% thể tích ghi nhãn và chai nhỏ nhất":hit(write,[["4,5","4.5"],["4,8","4.8"]]),
+    "thể tích trung bình so với thể tích ghi nhãn":hit(write,[["5,03","5.03"],["ghi nhan","tren nhan","5 ml"]]),
+    "dòng ghi sổ tay kết quả thực tế kèm kết luận":hit(write,[["so tay"],["5,03","5.03"],["dat"]]),
+    "lựa chọn kết luận của phép thử":ver==="dat",
+    "giải thích căn cứ đánh giá":hit(explain,[["4,8","4.8"],["4,5","4.5"],["5,03","5.03","5 ml"]])}};
+};postHints[3]="so chai nhỏ nhất với 90% thể tích ghi nhãn (4,5 ml) và thể tích trung bình với thể tích ghi nhãn 5 ml, rồi ghi sổ tay kết quả thực tế kèm kết luận.";
+postValidators[4]=()=>{
+  const raw=document.getElementById("pt4Value").value.trim(),ver=radioVal("pt4Ver"),basis=document.getElementById("pt4Basis").value.trim();
+  const missing=[];if(!raw)missing.push("ghi giá trị pH vào sổ tay");if(!ver)missing.push("chọn một trong bốn kết luận đánh giá");if(basis.length<8)missing.push("ghi giải thích căn cứ đánh giá pH");
+  if(missing.length)return{missing};
+  return{parts:{"làm tròn pH về hai chữ số sau dấu phẩy":/^6[,.]85$/.test(raw),
+    "đánh giá đạt/không đạt":ver==="dat",
+    "căn cứ giới hạn 6,00–7,70":hit(basis,[["6,00","6.00"],["7,70","7.70"]])}};
+};postHints[4]="giới hạn pH được viết 6,00–7,70 với hai chữ số sau dấu phẩy; hãy làm tròn giá trị pH kế hiển thị về hai chữ số sau dấu phẩy rồi mới ghi sổ tay và kết luận.";
+postValidators[5]=()=>{
+  const a=document.getElementById("pt5a").value,b=document.getElementById("pt5b").value,
+        c=document.getElementById("pt5c").value,d=document.getElementById("pt5d").value;
+  if(!a||!b||!c||!d)return{missing:["nối đủ bốn phản ứng với hiện tượng"]};
+  return{parts:{"phản ứng neomycin với ninhydrin":a==="b",
+    "phản ứng neomycin với BaCl2":b==="c",
+    "phản ứng dexamethason với INH":c==="d",
+    "phản ứng dexamethason với xanh tetrazolium":d==="b"}};
+};postHints[5]="phân biệt hiện tượng của hai hoạt chất: neomycin cho màu tím đậm và tủa trắng, dexamethason cho màu vàng và màu hồng tím.";
+postValidators[6]=()=>{
+  const val=parseNum(document.getElementById("pt6Value").value),ver=radioVal("pt6Ver"),basis=document.getElementById("pt6Basis").value.trim();
+  const missing=[];if(val===null)missing.push("nhập hàm lượng Y tính được");if(!ver)missing.push("chọn một trong bốn kết luận đánh giá");if(basis.length<8)missing.push("ghi giải thích căn cứ đánh giá hàm lượng");
+  if(missing.length)return{missing};
+  return{parts:{"hàm lượng Y tính từ độ hấp thu":Math.abs(val-115.5)<=0.6,
+    "đánh giá đạt/không đạt":ver==="dat",
+    "căn cứ giới hạn 99–121 mg/100 ml":hit(basis,[["99"],["121"]])}};
+};postHints[6]="thay At = 0,462, Ac = 0,440 và Cc = 11,0 µg/ml vào công thức Y = At/Ac × Cc × 10 rồi so với giới hạn 99–121 mg/100 ml.";
+
+const lan3Param=new URLSearchParams(location.search).get("lan3");
+const lan3Mode=lan3Param!==null;
+const lan3Minutes=lan3Mode?(Number(lan3Param)>1?Number(lan3Param):10):0;
+let lan3Finished=false,lan3Timer=null;
+const lan3Notice=document.getElementById("lan3Notice");
+if(!lan3Mode){
+  lan3Notice.innerHTML="<b>Post-test lần ba tính điểm chưa mở.</b> Hai lần làm hiện tại là luyện tập. Lần ba tính điểm sẽ do giảng viên mở bằng link riêng sau khi kết thúc buổi thực hành trên lớp theo thời khóa biểu, có giới hạn thời gian làm bài.";
+  for(let n=1;n<=6;n++)document.querySelector("#post"+n+" .submit").onclick=()=>submitPost(n,postValidators[n],postHints[n]);
+}else{
+  lan3Notice.innerHTML=`<b>Post-test lần ba — tính điểm.</b> Hãy làm đủ cả 6 hoạt động rồi nộp một lần. Thời gian làm bài: <b>${lan3Minutes} phút</b>, đồng hồ đếm ngược đã bắt đầu; hết giờ trang tự nộp và khóa bài. Sau khi nộp, trang hiện kết quả và đáp án, bạn không sửa bài được nữa. <span class="timer" id="lan3Timer"></span>`;
+  post.querySelectorAll(".post-card .submit,#pt2Reset").forEach(b=>b.style.display="none");
+  const lan3Btn=document.createElement("button");lan3Btn.className="submit";lan3Btn.id="lan3Submit";
+  lan3Btn.textContent="Nộp bài Post-test lần ba (tính điểm)";
+  document.getElementById("completion").before(lan3Btn);
+  const resultBox=document.createElement("div");resultBox.className="completion-box";resultBox.id="lan3Result";resultBox.hidden=true;
+  document.getElementById("completion").before(resultBox);
+  const deadline=Date.now()+lan3Minutes*60000;
+  function tickLan3(){
+    const left=Math.max(0,deadline-Date.now());
+    const mm=String(Math.floor(left/60000)).padStart(2,"0"),ss=String(Math.floor(left%60000/1000)).padStart(2,"0");
+    document.getElementById("lan3Timer").textContent="Thời gian còn lại: "+mm+":"+ss;
+    if(left<=0)finishLan3(true);
+  }
+  function finishLan3(auto){
+    if(lan3Finished)return;
+    const results={},missingAll=[];
+    for(let n=1;n<=6;n++){
+      const r=postValidators[n]();
+      if(r.missing&&r.missing.length){results[n]=false;missingAll.push("Hoạt động "+n+": "+r.missing.join("; "));}
+      else results[n]=Object.values(r.parts).every(Boolean);
+    }
+    if(!auto&&missingAll.length){
+      resultBox.hidden=false;
+      resultBox.innerHTML="<h3>Bạn chưa trả lời đầy đủ, chưa nộp bài lần ba.</h3><p>Còn thiếu: "+missingAll.join(" · ")+". Hãy bổ sung rồi nộp lại trong thời gian còn lại.</p>";
+      resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});return;
+    }
+    lan3Finished=true;clearInterval(lan3Timer);
+    let correct=0;
+    for(let n=1;n<=6;n++){
+      const st=postState[n]||(postState[n]={attempts:0,done:false});
+      st.attempts=3;st.done=true;st.correct=results[n];if(results[n])correct++;
+      const card=document.getElementById("post"+n),box=card.querySelector(".feedback");
+      box.className=results[n]?"feedback ok":"feedback hint";
+      box.innerHTML=`<h3>Hoạt động Post-test ${n} (lần ba tính điểm): ${results[n]?"Đúng":"Chưa đúng"}.</h3><p>Bài làm đã được khóa, đáp án của hoạt động này hiện ngay dưới đây.</p>`;
+      const ans=card.querySelector(".gv-answer h3");if(ans)ans.textContent="Đáp án";
+    }
+    post.querySelectorAll(".post-card input,.post-card select,.post-card textarea,.post-card button").forEach(el=>el.disabled=true);
+    lan3Btn.disabled=true;document.body.classList.add("lan3-done");
+    const pct=Math.round(correct/6*100);
+    resultBox.hidden=false;
+    resultBox.innerHTML=`<h3>Kết quả Post-test lần ba${auto?" (hết giờ, trang tự nộp)":""}</h3><p><b>Bạn đã đúng ${correct}/6 hoạt động Post-test (${pct}%).</b> Đây là điểm lần ba tính chính thức, chấm trên bài bạn đã nộp; bài làm đã khóa và không sửa được nữa. Đáp án từng hoạt động hiện ở mỗi hoạt động phía trên.</p><p>Hãy chụp màn hình kết quả này và nộp lại theo yêu cầu của giảng viên.</p>`;
+    lan3Notice.innerHTML="<b>Post-test lần ba đã nộp và khóa bài.</b> Kết quả và đáp án hiện ở phần Post-test phía dưới.";
+    resultBox.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+  lan3Btn.onclick=()=>finishLan3(false);
+  tickLan3();lan3Timer=setInterval(tickLan3,250);
+}
+
+function show(id){
+  current=id;
+  document.querySelectorAll("section.ind").forEach(s=>s.classList.add("show"));
+  for(let i=1;i<=8;i++){const b=document.getElementById("nav"+i);
+    b.classList.toggle("active",i===id);
+    b.disabled=false;
+    if(i<=6)b.classList.toggle("done",state[i].done);}
+  const target=document.getElementById("sec"+id);
+  if(target&&window.__started)target.scrollIntoView({behavior:"smooth",block:"start"});
+}
+function checkCompletion(){
+  const allCriteria=[1,2,3,4,5,6].every(i=>state[i].done);
+  const allPost=[1,2,3,4,5,6].every(i=>postState[i]&&postState[i].done);
+  if(allCriteria&&finDone&&allPost){
+    const done=document.getElementById("completion");done.hidden=false;
+    const ps=postScore(),cs=criteriaScore();
+    document.getElementById("completionScore").innerHTML=`<b>Tổng kết:</b> bạn đã đúng ${ps.c}/6 hoạt động Post-test (${ps.p}%) và đúng ${cs.c}/6 chỉ tiêu trong phần chọn khung hình (${cs.p}%).`;
+    done.scrollIntoView({behavior:"smooth",block:"nearest"});
+  }
+}
+function grade(d,sec){
+  const st=state[d.id];
+  if(st.done)return;
+  const miss=(sec.querySelector(`input[name=miss${d.id}]:checked`)||{}).value;
+  const ver=(sec.querySelector(`input[name=ver${d.id}]:checked`)||{}).value;
+  const verTxt=document.getElementById("verTxt"+d.id).value.trim();
+  const box=sec.querySelector(".feedback");
+  const missing=[];
+  if(st.selected.size===0)missing.push("chọn ít nhất một khung hình có lỗi sai");
+  const errTxt={},fixTxt={};
+  sec.querySelectorAll(".error-text").forEach(t=>{errTxt[t.dataset.code]=t.value.trim();});
+  sec.querySelectorAll(".fix-text").forEach(t=>{fixTxt[t.dataset.code]=t.value.trim();});
+  st.selected.forEach(code=>{
+    if((errTxt[code]||"").length<8)missing.push("điền lỗi sai phát hiện ở Khung "+code);
+    if((fixTxt[code]||"").length<8)missing.push("điền cách chỉnh sửa ở Khung "+code);
+  });
+  if(miss===undefined)missing.push("chọn bước còn thiếu");
+  if(!ver)missing.push("chọn đánh giá đạt/không đạt/thử lại");
+  if(verTxt.length<5)missing.push("ghi giải thích căn cứ đánh giá");
+  if(missing.length){
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Bạn chưa trả lời đầy đủ.</h3><p>Còn thiếu: ${missing.join("; ")}. Hãy bổ sung rồi nộp lại; lần nộp chưa đầy đủ này không tính là một lần làm.</p>`;
+    box.scrollIntoView({behavior:"smooth",block:"nearest"});
+    return;
+  }
+  st.attempts++;
+  const selected=[...st.selected].sort();
+  const parts={
+    "chọn đúng các khung hình có lỗi sai":selected.length===d.wrong.length&&d.wrong.every(w=>st.selected.has(w)),
+    "lỗi sai phát hiện ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(errTxt[w]||"",[d.errKeys[i][0]])),
+    "cách chỉnh sửa ở từng khung đã chọn":d.wrong.every((w,i)=>st.selected.has(w)&&hit(fixTxt[w]||"",[d.errKeys[i][1]])),
+    "nhận xét bước còn thiếu":Number(miss)===d.missingOk,
+    "đánh giá đạt/không đạt kèm căn cứ":ver==="dat"&&hit(verTxt,d.verdictKeys)};
+  const allOk=Object.values(parts).every(Boolean);
+  st.correct=allOk;
+  const cs=criteriaScore();
+  const scoreLine=`<p><b>${d.title}: ${allOk?"Đúng":"Chưa đúng"}.</b> Hiện tại bạn đã đúng ${cs.c}/6 chỉ tiêu (${cs.p}%).</p>`;
+  if(allOk||st.attempts>=2){
+    box.className=allOk?"feedback ok":"feedback hint";
+    box.innerHTML=`<h3>${allOk?"Đúng":"Chưa đúng"} — đã ghi nhận hoàn thành ${d.title.toLowerCase()}.</h3>${scoreLine}<p>Đáp án chi tiết sẽ được thảo luận trên lớp.</p><p>${d.id<6?"Hãy chuyển sang chỉ tiêu tiếp theo ở mục lục phía trên.":"Hãy trả lời câu hỏi tổng hợp cuối bài."}</p>`;
+    sec.querySelector(".submit").disabled=true;
+    finish(d);
+  }else{
+    box.className="feedback hint";
+    box.innerHTML=`<h3>Chưa đúng — phản hồi lần ${st.attempts}</h3>${scoreLine}<p>Gợi ý ôn tập: ${d.hint}</p><p>Hãy xem lại clip và nộp lần 2.</p>`;
+  }
+  box.scrollIntoView({behavior:"smooth",block:"nearest"});
+}
+function finish(d){
+  state[d.id].done=true;
+  checkCompletion();
+  show(current);
+}
+show(1);window.__started=true;
+</script>
+</body>
+</html>
